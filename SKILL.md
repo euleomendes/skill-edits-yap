@@ -17,7 +17,7 @@ A pessoa fala sem parar; **o texto no topo da tela é o roteiro resumido** (o es
 3. **Decupagem** (seção abaixo) → lista de cortes (in/out em segundos).
 4. **Roteiro de tela**: a partir da transcrição, escreva o hook, os títulos de seção, os destaques, os prints e o CTA num `timeline.json` (formato em `references/analise.md`). Mostre esse roteiro de tela à pessoa antes de aplicar, em uma lista curta.
 5. **Aplicar**:
-   - **No Edits (app do Instagram para Mac) via MCP "edits"**, se o conector estiver conectado: use as ferramentas que ele expõe para cortar, adicionar textos, legendas e sons seguindo esta skill. Fontes do Edits: **Filson Soft** (títulos bold/itálico), **Kalam** (manuscrita) e a serif do app (títulos editoriais). Se o conector não responder, diga isso em uma linha e peça para abrir o Edits e reconectar; não invente ferramentas.
+   - **No Edits (app do Instagram para Mac) via MCP "edits"**, se o conector estiver conectado: use as ferramentas que ele expõe para cortar, adicionar textos, legendas e sons seguindo esta skill. Fontes do Edits: **PT Serif** (`PTSerif-Regular`, títulos e legendas editoriais) + **Kalam** (`Kalam-Bold`, manuscrita), ou Filson Soft no estilo bold social. **Não use Instrument Serif nem Mirtha Display com números**: o "1" delas parece um "l" ("Era só l vídeo"). Playfair usa números antigos (o "1" fica pequeno). No **Kalam o "1" também parece "l"**: escreva o número por extenso na linha manuscrita ("passou uma hora"). Teste sempre a frase com números num `captureFrame` antes de aplicar em tudo. Se o conector não responder, diga isso em uma linha e peça para abrir o Edits e reconectar; não invente ferramentas.
    - **Sem o Edits**: monte com HyperFrames (skills `hyperframes` + `hyperframes-cli`; vídeo de fundo + camadas de texto) ou ffmpeg + legendas ASS. Fontes livres equivalentes: Filson Soft → **Nunito Black Italic**; serif → **Instrument Serif** ou **Playfair Display**; Kalam → **Kalam** (Google Fonts).
 6. **Checar**: extraia frames do hook (0–3 s, a cada 3 frames) e um frame no meio de cada título; leia as imagens. Procure texto cortado, texto em cima do rosto, legenda escondida pela mão, título que ficou mais de 8 s parado.
 7. **Exportar**: 1080×1920, 30 fps, H.264, AAC 48 kHz, voz em -14 a -16 LUFS (as referências estão em -17; o Instagram normaliza).
@@ -40,6 +40,21 @@ A pessoa fala sem parar; **o texto no topo da tela é o roteiro resumido** (o es
 - **Revelação**: estilo máquina de escrever, letra por letra, sincronizado com a fala (Stella, Kateyrae), ou linha por linha entrando no momento em que a palavra é dita (Thalassa). Duração da revelação: 0,4–1,0 s.
 - O título do hook fica na tela durante toda a primeira frase e sai com corte seco quando entra o primeiro título de seção.
 
+## Safe zone do Reels (cuidado, não regra cega)
+Medidas em 1080×1920 e em coordenada normalizada do Edits (0–1, origem no topo à esquerda):
+
+| Margem | px | Normalizado | O que cobre |
+|---|---|---|---|
+| Topo | 250 | y < 0,13 | "Reels" e câmera |
+| Baixo | 420 | y > 0,78 | nome do perfil, legenda do post, música |
+| Esquerda | 70 | x < 0,065 | borda |
+| Direita, parte de cima (até y 0,58) | 55 | x > 0,95 | borda |
+| Direita, parte de baixo (y > 0,58) | 193 | x > 0,82 | curtir, comentar, enviar |
+
+- **Títulos**: centro em y ≈ 0,165 (o topo da letra fica em ~0,14); linha 2 em ~0,21; listas em 0,198 / 0,231 / 0,264. Hook: número em 0,17, linha 2 em 0,22, manuscrita em 0,258.
+- **Largura**: a linha mais longa tem que caber entre x 0,07 e 0,93. Com PT Serif no Edits, isso dá título de 1 linha em tamanho 32, cabeçalho de lista 26, itens 22, manuscrita 24–26, hook 44 (com `boxWidth` 1,2 para não quebrar linha). Frase com mais de ~24 letras: diminua o tamanho ou encurte o texto ("Desligar a rolagem infinita" → "Sem rolagem infinita").
+- **Legendas** abaixo de y 0,70 e longe da faixa direita de baixo.
+
 ## Títulos de seção (o coração do estilo)
 - **Sempre tem um título no topo.** Cada ideia nova da fala = título novo (2–5 palavras), trocando a cada **3–8 s**. Ele resume, não transcreve: "A IA edita por você", "O problema", "Ainda não basta ⚠️", "Agosto de 2023", "Mais complicado 💣".
 - **Duas camadas**: linha 1 curta e forte; linha 2 opcional em **Kalam ou itálico menor**, digitada ao vivo junto com a fala ("…não ficava nada legal", "o app do Instagram").
@@ -55,6 +70,7 @@ A pessoa fala sem parar; **o texto no topo da tela é o roteiro resumido** (o es
 
 ## Legenda falada
 - **Uma palavra por vez**, pequena (≈2,5–3,5 % da altura, ~40–60 px em 1080×1920), branca, **ao lado do rosto** (na altura do queixo, à direita ou à esquerda, onde não houver mão). Não é a legenda grande centralizada: o título faz o trabalho pesado.
+  - **No Edits**: legenda gerada com o estilo "Short Hard Cut", fonte trocada para a do vídeo, `setTextPosition` x 0,5 / y 0,64 (no peito, abaixo do queixo) e `setTransform` scale 0,85. Ao lado do rosto só funciona se a palavra mais longa ("recomendações", "determinações") couber antes da margem direita da safe zone; com serif larga, centralize no peito. Troque número por extenso na legenda ("doze" → "12") com `editCaption`.
 - Fonte da legenda = a família do vídeo: serif (Pedro, Stella), sans bold (Thalassa) ou manuscrita a ~60 % de opacidade (Kateyrae).
 - Números escritos como número ("22.000", "R$ 37", "5.000").
 
@@ -109,6 +125,6 @@ Sem outro, sem tela preta, sem logo. O último título é o CTA e o vídeo termi
 - [ ] Som de digitação sincronizado em todo texto com animação de máquina de escrever.
 - [ ] Whoosh em toda troca de título, clique em todo item de lista, nenhum som de desenho, e nenhuma voz escondida nos efeitos (conferido com whisper).
 - [ ] Legenda pequena, uma palavra por vez, sem cobrir rosto nem mão.
-- [ ] Texto dentro da área segura: nada nos 20 % de baixo (legenda do post) nem nos 12 % da direita (botões do Reels).
+- [ ] Texto dentro da safe zone do Reels (ver seção "Safe zone"), conferido num `frameSheet` do vídeo inteiro.
 - [ ] No máximo duas famílias de fonte.
 - [ ] Termina no CTA, sem outro.

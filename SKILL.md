@@ -76,7 +76,7 @@ Natural e quente, luz de janela. Correção leve: exposição até o rosto ficar
 
   | Momento | Som real | Nome no Edits (id) | Volume |
   |---|---|---|---|
-  | Primeiro frame do hook | impacto grave | "Impacto (grave)" `1426566535902695` | 0,35 |
+  | Primeiro frame do hook | impacto grave | "Impacto (grave)" `1426566535902695` | 0,35 (0,25 se houver digitação) |
   | Número de dinheiro aparece | caixa registradora | "Caixa registradora" `1500116367839672` (ka-ching, 2 s) | 0,40 |
   | Troca de título de seção | whoosh leve, **0,15 s antes** do texto | "Zunido (leve) 8" `2398146380920271` | 0,30 |
   | Cada item de lista ✗/✓ entrando | clique de mouse | "Clique do mouse (único) 8" `1786424675896175` | 0,55 |
@@ -85,7 +85,9 @@ Natural e quente, luz de janela. Correção leve: exposição até o rosto ficar
   | Notícia séria, justiça, recurso, punição | impacto abafado | "Impacto (abafado) 3" `1352486730136163` | 0,45 |
   | CTA "comenta aqui 💬" | notificação de mensagem | "Notificação (conversa) 2" `1415693766642916` | 0,40 |
   | Print de prova/dashboard entrando | obturador de câmera | "Obturador de câmera (mecânico)" `1213310931041870` | 0,40 |
-  | Digitação no hook (opcional) | teclado real | "Clique no teclado" `1858311928403211` | 0,25 |
+  | **Hook com animação de máquina de escrever (obrigatório)** | digitação real de teclado, **cortada para durar exatamente o tempo das letras aparecendo** | "Digitação no teclado 2" `1898984544810981` (2 s; corte com `trim` lado direito) | 0,50 |
+
+  **Sincronia do typewriter**: meça quando a primeira e a última letra aparecem (ffmpeg a 10 fps recortando o topo, ou `captureFrame` em 0,1 s de intervalo). No Edits o `typewriter` num título de ~13 caracteres vai de ~0,1 s a ~0,7 s. Coloque o som 0,02 s antes da primeira letra e corte para terminar junto com a última. Com digitação no hook, baixe o impacto grave para 0,25 para não embolar. Todo texto com animação de digitação leva esse som, não só o hook.
 
   Volumes são ganho linear no Edits (`applyEdits` op `setVolume`, chave `"volume"`), com a voz em ~1,4. Os efeitos ficam abaixo da voz e o integrado final fica em -15 a -16 LUFS.
 - **Como buscar no Edits**: `searchSoundEffects` só acha bem com **uma palavra em inglês** ("cash", "click", "whoosh", "impact", "clock", "swipe", "camera shutter", "riser"); buscas em português com várias palavras voltam lixo. Troque um som já colocado com `replaceSoundEffect` em vez de apagar e recolocar.
@@ -104,6 +106,7 @@ Sem outro, sem tela preta, sem logo. O último título é o CTA e o vídeo termi
 - [ ] Nenhuma pausa acima de 0,35 s (modo rápido) ou 0,7 s (modo calmo).
 - [ ] Sempre há um título no topo; nenhum fica mais de 8 s.
 - [ ] Números de dinheiro em amarelo-ouro, com caixa registradora real.
+- [ ] Som de digitação sincronizado em todo texto com animação de máquina de escrever.
 - [ ] Whoosh em toda troca de título, clique em todo item de lista, nenhum som de desenho, e nenhuma voz escondida nos efeitos (conferido com whisper).
 - [ ] Legenda pequena, uma palavra por vez, sem cobrir rosto nem mão.
 - [ ] Texto dentro da área segura: nada nos 20 % de baixo (legenda do post) nem nos 12 % da direita (botões do Reels).

@@ -7,6 +7,9 @@ Skill do Claude Code para editar vídeos de "talking head" (pessoa falando pra c
 - Legenda discreta de uma palavra por vez
 - Correção de cor leve e quente
 - Efeitos sonoros **reais** (caixa registradora, whoosh, cliques, notificação), sem sons de desenho
+- Som de digitação sincronizado com o hook em máquina de escrever
+- Textos dentro da **safe zone do Reels** (topo 13 %, baixo 22 %, laterais e botões da direita)
+- Fontes com números legíveis (PT Serif + Kalam; nada de "1" que parece "l")
 - CTA "comente PALAVRA" no final
 
 ## Instalação

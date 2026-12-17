@@ -5,7 +5,7 @@ Skill do Claude Code para editar vídeos de "talking head" (pessoa falando pra c
 - Decupagem sem pausas e jump cuts com zoom alternado
 - Hook com número grande no topo, títulos de seção que mudam a cada ideia
 - Legenda discreta de uma palavra por vez
-- Correção de cor leve e quente
+- Imagem original da câmera: sem filtro nem correção de cor
 - Efeitos sonoros **reais** (caixa registradora, whoosh, cliques, notificação), sem sons de desenho
 - Som de digitação sincronizado com o hook em máquina de escrever
 - Textos dentro da **safe zone do Reels** (topo 13 %, baixo 22 %, laterais e botões da direita)

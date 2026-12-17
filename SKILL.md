@@ -82,7 +82,7 @@ Medidas em 1080×1920 e em coordenada normalizada do Edits (0–1, origem no top
 - Sem molduras, sem barras, sem transições chamativas, sem B-roll de banco de imagens.
 
 ## Cor
-Natural e quente, luz de janela. Correção leve: exposição até o rosto ficar bem iluminado, temperatura +3 a +6 (mais quente), saturação +5 a +10, contraste +5, sombras levantadas de leve. Nada de LUT pesado, teal/orange ou preto esmagado. Se o vídeo estiver escuro, use a parte de cor da skill `media-use`.
+**Não mexa na cor nem na iluminação.** Sem filtro, sem camada de ajuste, sem LUT: o vídeo sai com a imagem original da câmera. (O usuário testou uma correção leve — exposição e sombras levantadas, temperatura +5 — e a pele ficou pastel, sem nitidez nem realismo; uma versão com mais contraste também foi recusada.) Só corrija cor se a pessoa pedir explicitamente, e mostre um antes/depois do rosto antes de exportar.
 
 ## Som
 - **Voz seca**, limpa e alta (referências: -17 a -19 LUFS integrado, variação de 2–6 LU). Aplique: passa-alta a 80 Hz, de-esser leve, compressor suave, `loudnorm` para -15 LUFS.

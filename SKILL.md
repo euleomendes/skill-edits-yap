@@ -10,12 +10,38 @@ Estilo medido em 5 Reels de referência (9 min, todos os frames passaram por det
 ## A ideia do estilo em uma frase
 A pessoa fala sem parar; **o texto no topo da tela é o roteiro resumido** (o espectador entende o vídeo sem som), a legenda falada é pequena e discreta, e o resto é limpo: luz natural, sem música, só efeitos sonoros reais e discretos marcando cada ideia.
 
+## PADRÃO APROVADO DOS TÍTULOS (vale para toda edição)
+O usuário aprovou este estilo como o tipo de **todas** as edições. Se outra seção divergir, vale esta.
+
+1. **Hook curto**: duas linhas, só PT Serif. Linha 1 em **dourado** (#F5C542), máquina de escrever com som de teclado, ~15 letras ("Redes só aos 15?"). Linha 2 branca, menor, com emoji/bandeira ("o novo projeto da França 🇫🇷"). Nada de título longo em 3–4 linhas nem manuscrita no hook: foi recusado como "muita informação".
+2. **Títulos em duas camadas**: linha 1 em PT Serif branca com um emoji ("Mas atenção ⚠️"); linha 2 em **Kalam-Bold**, entrando **no instante em que a palavra é dita** ("ainda não está valendo"). Dourada quando é a informação-chave, branca quando é só complemento. Dê segunda linha à maioria dos títulos, não a todos: uns poucos de uma linha dão respiro.
+3. **Listas que acumulam**: sempre que a fala enumerar coisas ou comparar regras. Cabeçalho dourado + itens em PT Serif com **emoji colorido ❌ / ✅** (não os sinais ✗ ✓), um a um no ritmo da fala, com clique em cada um. Quatro itens curtos: duas colunas de dois.
+4. **Alternância**: nunca vários títulos seguidos todos brancos, de uma linha e iguais. Essa versão foi recusada como pouco estratégica.
+5. **Final**: pergunta + *comenta aqui 💬* (dourado, com notificação) e depois "Segue pra mais 📲" + *assunto do perfil* (dourado, digitado).
+6. **Som de cada entrada**: whoosh 0,15 s antes da troca de título; clique na segunda linha que entra pronta; teclado na que é digitada (máquina de escrever em ~3 segundas linhas por vídeo).
+
+**Medidas no Edits** (x 0,5; `boxWidth` 1,2; ênfase `liftShadow`):
+
+| Elemento | Tamanho | y |
+|---|---|---|
+| Hook linha 1 / linha 2 | 39 / 24 | 0,155 / 0,206 |
+| Título linha 1 | 34 (14–16 letras), 32 (19), 28–30 (22–24) | 0,155 (0,165 se for linha única) |
+| Segunda linha Kalam | 27 (25 se passar de 24 letras) | 0,203 |
+| Cabeçalho de lista | 30 | 0,147 |
+| Itens, uma coluna (alinhado à esquerda, `boxWidth` 0,8, x 0,52) | 22 | 0,189 / 0,218 |
+| Itens, duas colunas (à esquerda; col. 1 x 0,335 `boxWidth` 0,52; col. 2 x 0,765 `boxWidth` 0,46) | 17,5 | 0,19 / 0,219 |
+| Legenda (escala 0,85) | 36 | 0,68 |
+
+**Tempo da máquina de escrever / som de teclado**: 15 letras ≈ 0,75 s; 18 ≈ 0,85 s; 20 ≈ 0,95 s; 22 ≈ 1,05 s. Teclado a 0,5 no hook e 0,4 nas segundas linhas.
+
+**Espaço para o texto**: se o cabelo estiver acima de y ≈ 0,22, aproxime e desça o clipe (ex.: escala 1,28 em y 0,64, punch-in 1,42 em y 0,71; y nunca maior que metade da escala, senão aparece borda preta em cima).
+
 ## Fluxo de trabalho
 
 1. **Receber o bruto.** Vertical 9:16 (se vier 16:9, recorte central para 1080×1920). Confira duração, fps e áudio com `ffprobe`.
 2. **Transcrever com tempo por palavra**: `whisper audio.wav --model medium --language pt --word_timestamps True --output_format json` (o `base` serve para rascunho rápido).
 3. **Decupagem** (seção abaixo) → lista de cortes (in/out em segundos).
-4. **Roteiro de tela**: a partir da transcrição, escreva o hook, os títulos de seção, os destaques, os prints e o CTA num `timeline.json` (formato em `references/analise.md`). Mostre esse roteiro de tela à pessoa antes de aplicar, em uma lista curta.
+4. **Roteiro de tela**: a partir da transcrição, escreva o hook, os títulos de seção, os destaques, os prints e o CTA num `timeline.json` (formato em `references/analise.md`). Siga o "PADRÃO APROVADO DOS TÍTULOS". O estilo já está aprovado: aplique direto e resuma os textos na entrega.
 5. **Aplicar**:
    - **No Edits (app do Instagram para Mac) via MCP "edits"**, se o conector estiver conectado: use as ferramentas que ele expõe para cortar, adicionar textos, legendas e sons seguindo esta skill. Fontes do Edits: **PT Serif** (`PTSerif-Regular`, títulos e legendas editoriais) + **Kalam** (`Kalam-Bold`, manuscrita), ou Filson Soft no estilo bold social. **Não use Instrument Serif nem Mirtha Display com números**: o "1" delas parece um "l" ("Era só l vídeo"). Playfair usa números antigos (o "1" fica pequeno). No **Kalam o "1" também parece "l"**: escreva o número por extenso na linha manuscrita ("passou uma hora"). Teste sempre a frase com números num `captureFrame` antes de aplicar em tudo. Se o conector não responder, diga isso em uma linha e peça para abrir o Edits e reconectar; não invente ferramentas.
    - **Sem o Edits**: monte com HyperFrames (skills `hyperframes` + `hyperframes-cli`; vídeo de fundo + camadas de texto) ou ffmpeg + legendas ASS. Fontes livres equivalentes: Filson Soft → **Nunito Black Italic**; serif → **Instrument Serif** ou **Playfair Display**; Kalam → **Kalam** (Google Fonts).
@@ -35,7 +61,7 @@ A pessoa fala sem parar; **o texto no topo da tela é o roteiro resumido** (o es
 - **Fala**: resultado ou número concreto + contexto que gera curiosidade. Ex.: "Como eu fiz R$ 40.885 em 18 dias com um produto de R$ 47", "22 mil reais de prejuízo", "Dezenas de pessoas fazendo esse vídeo… hoje eu te ensino a editar ele usando o Claude".
 - **Tela**: título no **terço superior** (topo do texto a ~5–8 % da altura), centralizado, aparecendo até 0,1 s depois da fala:
   - Linha 1, grande (~7–9 % da altura do quadro): o número ou a frase de impacto, na **serif** (Thalassa/Stella) ou **bold** (Kateyrae/Pedro).
-  - Linha 2, menor (~45–55 % da linha 1): o complemento. Uma palavra de ligação pode vir na **manuscrita** (Kalam), pequena e inclinada ("com um", "chega nos seus").
+  - Linha 2, menor (~45–55 % da linha 1): o complemento. Sem manuscrita no hook (ver padrão aprovado).
   - **Dinheiro e números de resultado em amarelo-ouro** (#F5C542); o resto em branco.
 - **Revelação**: estilo máquina de escrever, letra por letra, sincronizado com a fala (Stella, Kateyrae), ou linha por linha entrando no momento em que a palavra é dita (Thalassa). Duração da revelação: 0,4–1,0 s.
 - O título do hook fica na tela durante toda a primeira frase e sai com corte seco quando entra o primeiro título de seção.
@@ -63,7 +89,7 @@ Medidas em 1080×1920 e em coordenada normalizada do Edits (0–1, origem no top
   - *Bold social*: Filson Soft Black Italic branca com sombra suave (Pedro, Stella na parte final).
   - *Minimal clean*: manuscrita fina pequena em cima + sans bold embaixo (Kateyrae).
 - **Emoji no fim do título**, um só, quando reforça a emoção: 😭 ⚠️ 💣 🔍 💬 💻 🤯 👀 ✨.
-- **Listas**: ✅ / ❌ no início de cada linha, linhas **acumulando** uma a uma no ritmo da fala ("✅ Sabia lançar" → "+ ✅ Tinha feito +R$ 5M").
+- **Listas**: ✅ / ❌ (emoji colorido) no início de cada linha, linhas **acumulando** uma a uma no ritmo da fala ("✅ Sabia lançar" → "+ ✅ Tinha feito +R$ 5M").
 - **Passos numerados** em tutoriais: "1. …", "2. Conecte via MCP", "3. Skill de edição".
 - **Contas e comparações** em manuscrita amarela: "R$ 47 + R$ 37 = R$ 84".
 - Sombra: drop shadow preta 30–40 %, desfoque 6–10 px, sem contorno nem caixa de fundo.
@@ -126,5 +152,6 @@ Sem outro, sem tela preta, sem logo. O último título é o CTA e o vídeo termi
 - [ ] Whoosh em toda troca de título, clique em todo item de lista, nenhum som de desenho, e nenhuma voz escondida nos efeitos (conferido com whisper).
 - [ ] Legenda pequena, uma palavra por vez, sem cobrir rosto nem mão.
 - [ ] Texto dentro da safe zone do Reels (ver seção "Safe zone"), conferido num `frameSheet` do vídeo inteiro.
-- [ ] No máximo duas famílias de fonte.
+- [ ] Padrão aprovado aplicado: hook em duas linhas com dourado, segundas linhas em Kalam no tempo da fala, ao menos uma lista ❌/✅ quando a fala permitir.
+- [ ] No máximo duas famílias de fonte (PT Serif + Kalam).
 - [ ] Termina no CTA, sem outro.
